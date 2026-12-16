@@ -1,7 +1,7 @@
 package me.day.petdisplay.mixin;
 
 import me.day.petdisplay.PetManager;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
@@ -23,20 +23,20 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
         super(recipeBookMenu, recipeBookComponent, inventory, component);
     }
 
-    @Inject(at = @At("TAIL"), method = "renderBg")
-    private void renderBg(GuiGraphics guiGraphics, float f, int i, int j, CallbackInfo ci) {
-        PetManager.INSTANCE.renderPetSlot(guiGraphics, this.leftPos, this.topPos, i, j);
+    @Inject(at = @At("TAIL"), method = "extractBackground")
+    private void renderBg(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+        PetManager.INSTANCE.renderPetSlot(graphics, this.leftPos, this.topPos, mouseX, mouseY);
     }
 
-    @Inject(at = @At("RETURN"), method = "render")
-    private void render(GuiGraphics guiGraphics, int i, int j, float f, CallbackInfo ci) {
-        RenderScreenForegroundEvent event = new RenderScreenForegroundEvent((InventoryScreen) (Object) this, guiGraphics);
+    @Inject(at = @At("RETURN"), method = "extractLabels")
+    private void render(GuiGraphicsExtractor graphics, int xm, int ym, CallbackInfo ci) {
+        RenderScreenForegroundEvent event = new RenderScreenForegroundEvent((InventoryScreen) (Object) this, graphics);
         PetManager.INSTANCE.renderForeground(event, this.leftPos, this.topPos);
     }
 
     @Inject(at = @At("HEAD"), method = "mouseReleased")
-    private void mouseReleased(MouseButtonEvent mouseButtonEvent, CallbackInfoReturnable<Boolean> cir) {
-        ScreenMouseClickEvent event = new ScreenMouseClickEvent.Pre((InventoryScreen) (Object) this, mouseButtonEvent.x(), mouseButtonEvent.y(), mouseButtonEvent.button());
-        PetManager.INSTANCE.onMouseClick(event, this.leftPos, this.topPos);
+    private void mouseReleased(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
+        ScreenMouseClickEvent.Pre mouse = new ScreenMouseClickEvent.Pre((InventoryScreen) (Object) this, event);
+        PetManager.INSTANCE.onMouseClick(mouse, this.leftPos, this.topPos);
     }
 }

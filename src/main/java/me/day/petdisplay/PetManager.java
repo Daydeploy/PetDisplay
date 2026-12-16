@@ -1,7 +1,7 @@
 package me.day.petdisplay;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
@@ -16,9 +16,9 @@ import tech.thatgravyboat.skyblockapi.api.events.render.RenderScreenForegroundEv
 import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenMouseClickEvent;
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI;
 import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI;
-import tech.thatgravyboat.skyblockapi.api.remote.PetQuery;
-import tech.thatgravyboat.skyblockapi.api.remote.RepoPetsAPI;
+import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockPetsRepo;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class PetManager {
@@ -40,13 +40,16 @@ public class PetManager {
 
         if (name == null || rarity == null) return DEFAULT_PET;
 
-        PetQuery query = new PetQuery(name.trim().replace(" ", "_").toUpperCase(), rarity, level, null, null);
-        ItemStack result = RepoPetsAPI.INSTANCE.getPetAsItemOrNull(query);
+        String id = name.trim().replace(" ", "_").toUpperCase(Locale.ROOT);
 
-        return result != null ? result : DEFAULT_PET;
+        ItemStack result = SkyBlockPetsRepo.INSTANCE.getItemStack(new SkyBlockPetsRepo.Query(id, rarity, level, null, null));
+
+        if (result == null) return DEFAULT_PET;
+
+        return result;
     }
 
-    public void renderPetSlot(GuiGraphics graphics, int left, int top, int mouseX, int mouseY) {
+    public void renderPetSlot(GuiGraphicsExtractor graphics, int left, int top, int mouseX, int mouseY) {
         if (!LocationAPI.INSTANCE.isOnSkyBlock()) return;
 
         int buttonX = left + 106;
@@ -57,7 +60,7 @@ public class PetManager {
         if (mouseX >= buttonX && mouseX <= buttonX + 16 && mouseY >= buttonY && mouseY <= buttonY + 16) {
             graphics.fill(RenderPipelines.GUI, buttonX + 1, buttonY + 1, buttonX + 17, buttonY + 17, -2130706433);
         }
-        graphics.renderFakeItem(getPetOrDefault(), buttonX + 1, buttonY + 1);
+        graphics.fakeItem(getPetOrDefault(), buttonX + 1, buttonY + 1);
     }
 
     @Subscription
