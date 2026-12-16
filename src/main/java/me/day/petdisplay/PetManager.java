@@ -2,8 +2,8 @@ package me.day.petdisplay;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -55,10 +55,10 @@ public class PetManager {
         int buttonX = left + 106;
         int buttonY = top + 61;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT, buttonX, buttonY, 18, 18);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT, buttonX, buttonY, 18, 18);
 
         if (mouseX >= buttonX && mouseX <= buttonX + 16 && mouseY >= buttonY && mouseY <= buttonY + 16) {
-            graphics.fill(RenderPipelines.GUI, buttonX + 1, buttonY + 1, buttonX + 17, buttonY + 17, -2130706433);
+            graphics.fill(GuiPipeline.DEFAULT, buttonX + 1, buttonY + 1, buttonX + 17, buttonY + 17, -2130706433);
         }
         graphics.fakeItem(getPetOrDefault(), buttonX + 1, buttonY + 1);
     }

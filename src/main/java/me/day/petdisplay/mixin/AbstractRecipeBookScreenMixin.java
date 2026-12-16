@@ -17,6 +17,6 @@ public class AbstractRecipeBookScreenMixin {
         ((AbstractRecipeBookScreen<?>) (Object) this).children().stream()
                 .filter(element -> element instanceof ImageButton)
                 .map(element -> (ImageButton) element)
-                .forEach(button -> button.visible = false);
+                .forEach(button -> button.setVisible(false));
     }
 }

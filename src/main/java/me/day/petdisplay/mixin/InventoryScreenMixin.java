@@ -24,12 +24,12 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
     }
 
     @Inject(at = @At("TAIL"), method = "extractBackground")
-    private void renderBg(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        PetManager.INSTANCE.renderPetSlot(graphics, this.leftPos, this.topPos, mouseX, mouseY);
+    private void renderBg(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        PetManager.INSTANCE.renderPetSlot(graphics, this.leftPos, this.topPos, graphics.mouseX(), graphics.mouseY());
     }
 
     @Inject(at = @At("RETURN"), method = "extractLabels")
-    private void render(GuiGraphicsExtractor graphics, int xm, int ym, CallbackInfo ci) {
+    private void render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         RenderScreenForegroundEvent event = new RenderScreenForegroundEvent((InventoryScreen) (Object) this, graphics);
         PetManager.INSTANCE.renderForeground(event, this.leftPos, this.topPos);
     }
